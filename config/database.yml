@@ -1,0 +1,47 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: 5
+  database: treinamento
+  username: postgres
+  password: postgres
+  host: localhost
+  port: 5432
+  schema_search_path: "veiculo, proprietario"
+
+development:
+  <<: *default
+  database: treinamento
+  username: postgres
+  password: postgres
+  host: localhost
+  port: 5432
+  schema_search_path: "veiculo, proprietario"
+
+test:
+  <<: *default
+  database: treinamento
+  username: postgres
+  password: postgres
+  host: localhost
+  port: 5432
+  schema_search_path: "veiculo, proprietario"
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: treinameno_ruby_rails_detran_ce_production
+    username: treinameno_ruby_rails_detran_ce
+    password: <%= ENV["TREINAMENO_RUBY_RAILS_DETRAN_CE_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: treinameno_ruby_rails_detran_ce_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: treinameno_ruby_rails_detran_ce_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: treinameno_ruby_rails_detran_ce_production_cable
+    migrations_paths: db/cable_migrate

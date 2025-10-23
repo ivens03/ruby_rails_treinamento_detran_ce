@@ -1,0 +1,18 @@
+<div id="<%= dom_id veiculo %>">
+  <div>
+    <strong>Placa:</strong>
+    <%= veiculo.placa %>
+  </div>
+
+  <div>
+    <strong>Renavam:</strong>
+    <%= veiculo.renavam %>
+  </div>
+
+  <div>
+    <strong>Proprietario:</strong>
+    <%# Corrigido para mostrar o NOME do proprietário em vez do ID %>
+    <%= veiculo.proprietario.nome if veiculo.proprietario.present? %>
+  </div>
+
+</div>

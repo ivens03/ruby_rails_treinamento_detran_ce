@@ -1,0 +1,32 @@
+<%= form_with(model: proprietario) do |form| %>
+  <% if proprietario.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(proprietario.errors.count, "error") %> prohibited this proprietario from being saved:</h2>
+
+      <ul>
+        <% proprietario.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :cpfCnpj, style: "display: block" %>
+    <%= form.text_field :cpfCnpj %>
+  </div>
+
+  <div>
+    <%= form.label :nome, style: "display: block" %>
+    <%= form.text_field :nome %>
+  </div>
+
+  <div>
+    <%= form.label :endereco, style: "display: block" %>
+    <%= form.text_field :endereco %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
